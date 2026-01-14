@@ -1,0 +1,641 @@
+*MODELO DE PAGINA DE VENDA DE PRODUTO - SUPLEMENTO*
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPRE+ VIDA - Nutrição de Alta Performance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E CORES --- */
+        :root {
+            --primary-blue: #0E1C36; /* Azul Escuro Profundo */
+            --secondary-blue: #192e57;
+            --gold-main: #D4AF37; 
+            --gold-hover: #F3E5AB;
+            /* Degradê Dourado Rico */
+            --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            --white: #ffffff;
+            --black: #111111;
+            --gray-bg: #f8f9fa;
+            --text-gray: #555;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gray-bg);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        img { max-width: 100%; display: block; height: auto; }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gold-main);
+            font-weight: 600;
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* --- BOTÕES DOURADOS (DEGRADÊ) --- */
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--primary-blue);
+            padding: 16px 40px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(179, 135, 40, 0.4);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(179, 135, 40, 0.7);
+            filter: brightness(1.1);
+        }
+        
+        .btn-full { width: 100%; }
+        .btn-rounded { border-radius: 50px; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-blue);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border-bottom: 3px solid var(--gold-main);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        .logo-text span { color: var(--gold-main); }
+
+        /* --- HERO PRODUTO EM DESTAQUE --- */
+        .hero-product {
+            /* Imagem de Fundo em Marca D'água (Overlay escuro) */
+            background: linear-gradient(rgba(14, 28, 54, 0.95), rgba(14, 28, 54, 0.90)),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 0;
+            color: var(--white);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Animação Flutuante */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-image-container {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Luz/Aura Dourada atrás do produto */
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.6) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(50px);
+            z-index: -1;
+        }
+
+        .product-hero-img {
+            max-height: 550px;
+            width: auto;
+            /* Garante que a imagem PNG fique nítida e flutuando */
+            filter: drop-shadow(0 30px 30px rgba(0,0,0,0.6)); 
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Detalhes */
+        .hero-details { position: relative; z-index: 10; }
+
+        .hero-details h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #e0c37a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rating-stars {
+            color: #FFD700;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .rating-count { color: #ccc; font-size: 1rem; font-weight: 400; margin-left: 10px; }
+
+        .product-size {
+            font-size: 1.2rem; font-weight: 700; color: var(--gold-main);
+            margin-bottom: 30px;
+            border: 2px solid var(--gold-main);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .flavors-container { margin-bottom: 35px; }
+        .flavors-title {
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 15px; color: var(--gold-main); font-weight: 700;
+        }
+        .flavors-options { display: flex; gap: 12px; flex-wrap: wrap; }
+        .flavor-btn {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer;
+            transition: 0.3s; font-family: 'Montserrat', sans-serif; font-weight: 600;
+        }
+        .flavor-btn.active, .flavor-btn:hover {
+            border-color: var(--gold-main); background: var(--gold-gradient); color: var(--primary-blue);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-price-box { margin-bottom: 30px; }
+        .hero-price {
+            font-size: 4.5rem; font-weight: 900;
+            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1; text-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .hero-installments { color: #eee; font-size: 1.1rem; margin-top: 10px; font-weight: 500; }
+
+        /* --- PADRÃO OURO --- */
+        .gold-standard {
+            background-color: var(--white); color: var(--primary-blue); padding: 50px 0;
+            border-bottom: 1px solid #eee; box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+            position: relative; z-index: 20;
+        }
+        .gold-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .gold-item i { font-size: 2.5rem; color: var(--gold-main); margin-bottom: 15px; }
+        .gold-item h3 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+
+        /* --- DEMAIS SEÇÕES --- */
+        .ingredients-section { background-color: var(--gray-bg); }
+        .split-layout { display: flex; align-items: center; gap: 50px; }
+        .split-image, .split-content { flex: 1; }
+        .split-image img { border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--gold-main); }
+        .split-content h2 { color: var(--primary-blue); font-size: 2.5rem; margin-bottom: 25px; text-transform: uppercase; }
+        .ingredient-list li { margin-bottom: 15px; display: flex; align-items: center; color: var(--primary-blue); font-weight: 600; }
+        .ingredient-list li i { color: var(--gold-main); margin-right: 15px; font-size: 1.2rem; }
+
+        .gallery-section { background-color: var(--white); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .gallery-item { overflow: hidden; border-radius: 10px; height: 250px; border: 2px solid var(--gold-main); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .products-section { background-color: var(--gray-bg); }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .product-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: all 0.3s; border: 1px solid #eee; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--gold-main); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .product-image { position: relative; padding: 40px; background: #fff; text-align: center; border-bottom: 1px solid #eee; }
+        .product-image img { height: 250px; width: auto; margin: 0 auto; filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3)); transition: 0.3s; }
+        .product-card:hover .product-image img { transform: scale(1.05); }
+        .product-info { padding: 25px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-title { font-size: 1.2rem; color: var(--primary-blue); margin: 0 0 10px 0; font-weight: 800; }
+        .product-short-desc { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 15px; flex-grow: 1; }
+        .price-box { margin: 15px 0; padding-top: 15px; border-top: 1px solid #eee; }
+        .new-price { color: var(--primary-blue); font-size: 1.8rem; font-weight: 900; }
+        .pix-price { color: #22c55e; font-weight: 700; font-size: 0.95rem; }
+
+        .trust-section { background-color: var(--primary-blue); color: var(--white); padding: 60px 0; border-top: 5px solid var(--gold-main); }
+        .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+        .trust-item { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.3); transition: 0.3s; }
+        .trust-item:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+        .trust-item i { font-size: 3rem; margin-bottom: 20px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .trust-item h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--white); text-transform: uppercase; }
+        .trust-item p { font-size: 0.95rem; color: #ddd; }
+
+        .map-section { width: 100%; height: 450px; background-color: #ddd; }
+        .map-section iframe { width: 100%; height: 100%; border: 0; filter: grayscale(20%) contrast(1.1); }
+
+        footer { background-color: var(--black); color: #aaa; padding: 70px 0 30px; text-align: center; }
+        .copy { border-top: 1px solid #333; margin-top: 40px; padding-top: 30px; font-size: 0.9rem; color: var(--gold-main); }
+        
+        /* --- CORREÇÃO DOS ÍCONES SOCIAIS --- */
+        .social-icons { margin: 30px 0; }
+        .social-icons a {
+            color: var(--white); /* Alterado para BRANCO */
+            font-size: 1.8rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--gold-main); transform: scale(1.2); }
+
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-image-container { height: 400px; }
+            .hero-image-container::before { width: 350px; height: 350px; }
+            .product-hero-img { max-height: 400px; }
+            .hero-details h1 { font-size: 3rem; }
+            .hero-price { font-size: 4rem; }
+            .rating-stars, .flavors-options { justify-content: center; }
+            
+            .split-layout { flex-direction: column; }
+            .products-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-product { padding: 50px 0; }
+            .hero-details h1 { font-size: 2.5rem; }
+            .hero-price { font-size: 3rem; }
+            .btn-gold { width: 100%; }
+            
+            .gold-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 10px; }
+            .products-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-text">SUPRE<span>+</span> VIDA</div>
+        </div>
+    </header>
+
+    <section class="hero-product">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <div class="hero-image-container">
+                    <img src="whey.png" alt="Whey Protein Isolate Gold" class="product-hero-img">
+                </div>
+
+                <div class="hero-details">
+                    <h1>WHEY PROTEIN ISOLATE GOLD</h1>
+                    
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="rating-count">(25 avaliações)</span>
+                    </div>
+
+                    <div class="product-size">
+                        TAMANHO: 450g
+                    </div>
+
+                    <div class="flavors-container">
+                        <div class="flavors-title">ESCOLHA SEU SABOR:</div>
+                        <div class="flavors-options">
+                            <button class="flavor-btn active">Baunilha Gourmet</button>
+                            <button class="flavor-btn">Chocolate Belga</button>
+                            <button class="flavor-btn">Morango Silvestre</button>
+                        </div>
+                    </div>
+
+                    <div class="hero-price-box">
+                        <div class="hero-price">
+                            R$ 229,97
+                        </div>
+                        <div class="hero-installments">
+                            <i class="fa-regular fa-credit-card" style="color:var(--gold-main)"></i> Em até 12x sem juros
+                        </div>
+                        <div class="hero-installments">
+                            <i class="fa-brands fa-pix" style="color:#22c55e"></i> 5% OFF no PIX
+                        </div>
+                    </div>
+
+                    <a href="#checkout" class="btn-gold btn-rounded" style="font-size: 1.3rem; padding: 20px 60px; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);">GARANTIR O MEU</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gold-standard">
+        <div class="container">
+            <div class="gold-grid">
+                <div class="gold-item">
+                    <i class="fa-solid fa-dna"></i>
+                    <h3>Perfil de Aminoácidos</h3>
+                    <p>Completo e Essencial</p>
+                </div>
+                <div class="gold-item">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h3>23G DE PROTEÍNA</h3>
+                    <p>Por porção</p>
+                </div>
+                <div class="gold-item">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>VERSÁTIL</h3>
+                    <p>Para qualquer receita</p>
+                </div>
+                <div class="gold-item">
+                    <i class="fa-solid fa-ban"></i>
+                    <h3>ZERO AÇÚCAR</h3>
+                    <p>Puro resultado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ingredients-section section-padding">
+        <div class="container">
+            <div class="split-layout">
+                <div class="split-image">
+                    <img src="https://vellersupplements.com.br/wp-content/uploads/2024/04/WHEY100-GROWPURE-CONCENTRATE-SUPLEMENTO-ALIMENTAR-PROTEICO-EM-PO-PARA-ATLETAS-veller-400x400.webp" alt="Supre+ Vida Whey">
+                </div>
+                <div class="split-content">
+                    <h2>Fórmula Premium: Pureza Garantida</h2>
+                    <p>Nossa fórmula foi desenvolvida com a mais alta tecnologia de filtragem. Focamos no que realmente importa para o seu corpo, eliminando aditivos desnecessários.</p>
+                    <ul class="ingredient-list">
+                        <li><i class="fa-solid fa-check"></i> Proteína Concentrada do Soro do Leite (WPC).</li>
+                        <li><i class="fa-solid fa-check"></i> Rico em BCAA's e Glutamina naturais.</li>
+                        <li><i class="fa-solid fa-check"></i> Baixo teor de sódio e gorduras.</li>
+                        <li><i class="fa-solid fa-check"></i> Matéria-prima importada de alta qualidade.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Estilo de Vida Supre+</h2>
+            <p class="section-subtitle">Quem usa, aprova e recomenda</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&q=80" alt="Treino"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=400&q=80" alt="Shake"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80" alt="Atleta"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=400&q=80" alt="Musculação"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="products-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Mais Produtos</h2>
+            <p class="section-subtitle">Complemente seu objetivo</p>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/04/WHEY100-GROWPURE-CONCENTRATE-SUPLEMENTO-ALIMENTAR-PROTEICO-EM-PO-PARA-ATLETAS-veller-400x400.webp" alt="Whey Protein">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Whey Protein Supre+ 900g</h3>
+                        <p class="product-short-desc">Concentrado puro, 23g de proteína por dose para ganho de massa.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 149,90</div>
+                            <div class="pix-price">R$ 134,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/03/Creatina-Growpure-1500g-400x400.jpg" alt="Creatina">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Creatina Monohidratada 300g</h3>
+                        <p class="product-short-desc">Aumento de força e explosão muscular. Matéria-prima importada.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 99,90</div>
+                            <div class="pix-price">R$ 89,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2025/12/Beauty-Hair-Growpure-60caps-1-400x400.webp" alt="Supre Hair">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Supre+ Hair & Skin</h3>
+                        <p class="product-short-desc">Complexo vitamínico para fortalecimento de cabelos, pele e unhas.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 69,90</div>
+                            <div class="pix-price">R$ 62,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2023/09/Creatina-Growpure-360g-247x247.jpg" alt="Pre Treino">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pré-Treino Igniter 300g</h3>
+                        <p class="product-short-desc">Energia extrema e foco mental para treinos intensos.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 129,90</div>
+                            <div class="pix-price">R$ 116,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/01/Creatina-ECTOMRPH-360g-copiar-247x247.jpg" alt="BCAA">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">BCAA Fix 4:1:1 200g</h3>
+                        <p class="product-short-desc">Recuperação muscular acelerada e prevenção do catabolismo.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 79,90</div>
+                            <div class="pix-price">R$ 71,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/04/100-WHEY-ECTOMRPH-350-400x400.jpg" alt="Glutamina">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Glutamina Pure 300g</h3>
+                        <p class="product-short-desc">Fortalecimento do sistema imunológico e saúde intestinal.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 89,90</div>
+                            <div class="pix-price">R$ 80,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/04/maltodextrina-growpure-veller-400x400.jpg" alt="Multivitaminico">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Multivitamínico A-Z</h3>
+                        <p class="product-short-desc">Todas as vitaminas e minerais essenciais para sua saúde diária.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 49,90</div>
+                            <div class="pix-price">R$ 44,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="omega.png" alt="Omega 3">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ômega 3 Ultra</h3>
+                        <p class="product-short-desc">Saúde cardiovascular e cerebral com alta concentração de EPA/DHA.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 59,90</div>
+                            <div class="pix-price">R$ 53,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://vellersupplements.com.br/wp-content/uploads/2024/04/2024-combo1.png" alt="Kit">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kit Iniciante Supre+</h3>
+                        <p class="product-short-desc">Combo com Whey + Creatina + Coqueteleira exclusiva.</p>
+                        <div class="price-box">
+                            <div class="new-price">R$ 229,90</div>
+                            <div class="pix-price">R$ 206,91 no PIX</div>
+                        </div>
+                        <a href="#" class="btn-gold btn-full">COMPRAR AGORA</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Entrega Segura</h3>
+                    <p>Rastreamento em tempo real. Seu pedido chega rápido e em segurança.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <h3>Pagamento Facilitado</h3>
+                    <p>Parcele em até 12x no cartão ou ganhe desconto no PIX.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h3>Frete Grátis Brasil</h3>
+                    <p>Confira as condições para envio gratuito para o seu estado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15784089.87877235!2d-58.4619140625!3d-14.235004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9c59c7ebcc28cf%3A0x295a1506f2293e63!2sBrasil!5e0!3m2!1spt-BR!2sbr!4v1705680000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo-text" style="font-size: 2rem;">SUPRE<span>+</span> VIDA</div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+
+            <div class="copy">
+                © Criado por 2026 Agência LionLobs - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script para selecionar sabores
+        const flavorBtns = document.querySelectorAll('.flavor-btn');
+        flavorBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                flavorBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
